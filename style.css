@@ -338,3 +338,5 @@ td img { max-width: 100%; height: 110px; object-fit: contain; }
 .console img { box-sizing: border-box; max-width: 100%; height: auto; margin-left: auto; margin-right: auto; }
 .console td img { height: 110px; }
 @media (max-width: 600px) { #table td img { height: 80px; } }
+#detail h3 { margin-top: 28px; padding-bottom: 6px; border-bottom: 2px solid rgba(233, 69, 96, 0.4); }
+#detail li { margin-bottom: 8px; }

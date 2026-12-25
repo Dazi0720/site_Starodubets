@@ -32,6 +32,7 @@ const info = {
 'xbox_series_x.jpg':['xbox','Старшая модель поколения: рассчитана на 4K, оснащена SSD и дисководом. Функция Quick Resume быстро возвращает в игру.'],
 'xbox_series_s.jpg':['xbox','Младшая, более доступная модель без дисковода, рассчитанная на меньшее разрешение. Игры устанавливаются в цифровом виде.']
 };
+import details from './details.js';
 const file = img => img?.getAttribute('src');
 const full = document.getElementById('detail');
 
@@ -43,8 +44,15 @@ if (full) {
         const card = [...page.querySelectorAll('.console')].find(c => file(c.querySelector('img')) === id);
         const title = card.querySelector('h2, h3').textContent;
         document.title = title + ' — Мир игровых консолей';
-        full.innerHTML = card.innerHTML + '<h3>Подробнее</h3><p></p><a class="back-link" href="' + brand + '.html">← Ко всем моделям</a>';
+        full.innerHTML = card.innerHTML + '<h3>🎯 Коротко о главном</h3><p></p><a class="back-link" href="' + brand + '.html">← Ко всем моделям</a>';
         full.querySelector('h3:last-of-type + p').textContent = text;
+        const [, cpu, ram, gpu, arch, story, ...facts] = details.find(d => d[0] === id);
+        const specs = [['Процессор', cpu], ['Память', ram], ['Графика', gpu], ['Архитектура', arch]];
+        full.querySelector('.back-link:last-child').insertAdjacentHTML('beforebegin',
+            '<h3>📜 История создания</h3><p>' + story + '</p>' +
+            '<h3>⚙️ Мощность и архитектура</h3><div class="grid">' +
+            specs.map(([k, v]) => '<div class="info-box"><strong>' + k + '</strong><br>' + v + '</div>').join('') +
+            '</div><h3>💡 Интересные факты</h3><ul>' + facts.map(f => '<li>' + f + '</li>').join('') + '</ul>');
     };
     show().catch(() => full.textContent = 'Не удалось открыть описание консоли.');
 } else {
