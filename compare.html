@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Сравнение — Мир игровых консолей</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>⚖️ Сравнение консолей</h1>
+        <p>До трёх платформ рядом</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="sega.html">Sega</a>
+        <a href="nintendo.html">Nintendo</a>
+        <a href="sony.html">Sony PlayStation</a>
+        <a href="xbox.html">Xbox</a>
+        <a href="gallery.html">Галерея</a>
+        <a href="compare.html" class="active">Сравнение</a>
+        <a href="about.html">О нас</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+
+    <main>
+        <div class="console for-guest">
+            <p>Сравнение доступно только зарегистрированным пользователям.</p>
+            <button type="button" class="back-link" data-login>Войти или зарегистрироваться</button>
+        </div>
+        <div class="console for-user" hidden>
+            <p>Выберите от двух до трёх консолей.</p>
+            <div class="grid" id="picks"></div>
+            <div class="scroll"><table id="table"></table></div>
+        </div>
+        <script>
+            const data = [{"Название": "SG-1000", "img": "Sega_SG-1000.jpg", "Производитель": "Sega", "Год выхода": "1983 (Япония)", "Продано": "около 400 000 (Япония)", "Разрядность": "8 бит", "Известные игры": "Flicky, Girl's Garden, Congo Bongo, Sega Galaga, Champion Boxing"}, {"Название": "Sega Master System (SMS)", "img": "sega_master_system.jpg", "Производитель": "Sega", "Год выхода": "1985 (Япония), 1986 (США)", "Продано": "13+ миллионов", "Разрядность": "8 бит", "Известные игры": "Alex Kidd in Miracle World, Phantasy Star, Wonder Boy III, Sonic the Hedgehog (8-bit), Shinobi"}, {"Название": "Sega Mega Drive (Genesis)", "img": "sega_mega_drive.jpg", "Производитель": "Sega", "Год выхода": "1988 (Япония), 1989 (США)", "Продано": "30,75 миллионов", "Разрядность": "16 бит", "Известные игры": "Sonic the Hedgehog 1-3, Streets of Rage 2, Gunstar Heroes, Comix Zone, Shining Force, Phantasy Star IV, Earthworm Jim"}, {"Название": "Sega Game Gear", "img": "sega_game_gear.jpg", "Производитель": "Sega", "Год выхода": "1990 (Япония), 1991 (мир)", "Продано": "10,62 миллиона", "Особенности": "Цветной экран с подсветкой, ТВ-тюнер (дополнительно)", "Известные игры": "Sonic the Hedgehog, Shinobi, Columns, Gunstar Heroes, Wonder Boy, Streets of Rage"}, {"Название": "Sega CD (Mega CD)", "img": "sega_CD.jpg", "Производитель": "Sega", "Год выхода": "1991 (Япония), 1992 (мир)", "Продано": "2,24 миллиона", "Особенности": "CD-привод, дополнительный процессор, возможность Full Motion Video", "Известные игры": "Sonic CD, Lunar: The Silver Star, Snatcher, Popful Mail, Final Fight CD, Eternal Champions"}, {"Название": "Sega 32X", "img": "sega_32x.jpg", "Производитель": "Sega", "Год выхода": "1994", "Продано": "800 000", "Особенности": "32-битный аддон, два процессора SH-2", "Известные игры": "Knuckles' Chaotix, Virtua Racing Deluxe, Star Wars Arcade, Doom"}, {"Название": "Sega Saturn", "img": "sega_saturn.jpg", "Производитель": "Sega", "Год выхода": "1994 (Япония), 1995 (мир)", "Продано": "9,26 миллиона", "Разрядность": "32 бит (с двумя 32-битными процессорами)", "Известные игры": "Panzer Dragoon Saga, Virtua Fighter 2, NiGHTS into Dreams, Radiant Silvergun, Guardian Heroes, Burning Rangers"}, {"Название": "Sega Dreamcast", "img": "sega_dreamcast.jpg", "Производитель": "Sega", "Год выхода": "1998 (Япония), 1999 (мир)", "Продано": "9,13 миллиона", "Особенности": "128 бит, встроенный модем 56K, VMU (карта памяти с экраном)", "Известные игры": "Shenmue, Sonic Adventure 1-2, Jet Set Radio, Crazy Taxi, SoulCalibur, Phantasy Star Online, Skies of Arcadia"}, {"Название": "Nintendo Entertainment System (NES)", "img": "NES.jpg", "Производитель": "Nintendo", "Год выхода": "1983 (Япония, как Famicom), 1985 (США)", "Продано": "61,91 миллиона", "Разрядность": "8 бит", "Известные игры": "Super Mario Bros 1-3, The Legend of Zelda, Metroid, Duck Hunt, Mega Man 2, Castlevania, Kirby's Adventure"}, {"Название": "Game Boy", "img": "game_boy.jpg", "Производитель": "Nintendo", "Год выхода": "1989", "Продано": "118,69 миллиона (с учётом Game Boy Color)", "Особенности": "4 оттенка серого, до 30 часов от 4 батареек AA", "Известные игры": "Tetris, Pokémon Red/Blue, Super Mario Land, Zelda: Link's Awakening, Kirby's Dream Land, Donkey Kong"}, {"Название": "Super Nintendo (SNES)", "img": "SNES.jpg", "Производитель": "Nintendo", "Год выхода": "1990 (Япония), 1991 (США)", "Продано": "49,1 миллиона", "Разрядность": "16 бит", "Известные игры": "Super Mario World, Zelda: A Link to the Past, Super Metroid, Chrono Trigger, Donkey Kong Country, EarthBound, Final Fantasy VI"}, {"Название": "Nintendo 64 (N64)", "img": "nintendo_64.jpeg", "Производитель": "Nintendo", "Год выхода": "1996", "Продано": "32,93 миллиона", "Особенности": "64 бита, 4 порта для контроллеров, аналоговый стик", "Известные игры": "Super Mario 64, Zelda: Ocarina of Time, GoldenEye 007, Mario Kart 64, Super Smash Bros, Banjo-Kazooie"}, {"Название": "Game Boy Advance (GBA)", "img": "GBA.jpg", "Производитель": "Nintendo", "Год выхода": "2001", "Продано": "81,51 миллиона", "Особенности": "32 бита, горизонтальный дизайн, обратная совместимость с Game Boy", "Известные игры": "Pokémon Ruby/Sapphire, Metroid Fusion, Golden Sun, Castlevania: Aria of Sorrow, Advance Wars, Fire Emblem"}, {"Название": "Nintendo GameCube", "img": "Nintendo_GameCube.jpg", "Производитель": "Nintendo", "Год выхода": "2001", "Продано": "21,74 миллиона", "Особенности": "Мини-диски, ручка для переноски, четыре порта", "Известные игры": "Super Smash Bros Melee, Metroid Prime, Resident Evil 4, Zelda: Wind Waker, Luigi's Mansion, Pikmin"}, {"Название": "Nintendo DS", "img": "nintendi_DS.jpg", "Производитель": "Nintendo", "Год выхода": "2004", "Продано": "154,02 миллиона", "Особенности": "Два экрана, сенсорный ввод, микрофон, Wi-Fi", "Известные игры": "Pokémon Diamond/Pearl, New Super Mario Bros, Animal Crossing, Nintendogs, Brain Age, Professor Layton, Mario Kart DS"}, {"Название": "Wii", "img": "WII.jpg", "Производитель": "Nintendo", "Год выхода": "2006", "Продано": "101,63 миллиона", "Особенности": "Контроллеры с датчиком движения Wii Remote + Nunchuk", "Известные игры": "Wii Sports, Mario Galaxy 1-2, Zelda: Twilight Princess, Super Smash Bros Brawl, Wii Fit, Just Dance"}, {"Название": "Nintendo 3DS", "img": "nintendo_3DS.jpg", "Производитель": "Nintendo", "Год выхода": "2011", "Продано": "75,94 миллиона", "Особенности": "3D-эффект без очков, дополненная реальность, StreetPass", "Известные игры": "Pokémon X/Y, Animal Crossing: New Leaf, Zelda: A Link Between Worlds, Fire Emblem Awakening, Monster Hunter 4, Mario 3D Land"}, {"Название": "Wii U", "img": "WII_U.jpg", "Производитель": "Nintendo", "Год выхода": "2012", "Продано": "13,56 миллиона", "Особенности": "Геймпад с экраном, поддержка Wii Remote", "Известные игры": "Mario Kart 8, Super Mario 3D World, Splatoon, Zelda: Breath of the Wild, Super Smash Bros Wii U"}, {"Название": "Nintendo Switch", "img": "nintrndo_switch.png", "Производитель": "Nintendo", "Год выхода": "2017", "Продано": "141+ миллиона (по состоянию на 2024)", "Особенности": "Гибрид — ТВ + портатив, съёмные Joy-Con, HD-вибрация", "Известные игры": "Zelda: Breath of the Wild, Mario Kart 8 Deluxe, Animal Crossing: New Horizons, Super Smash Bros Ultimate, Mario Odyssey, Pokémon Scarlet/Violet"}, {"Название": "PlayStation 1 (PS1)", "img": "PS1.jpg", "Производитель": "Sony", "Год выхода": "1994 (Япония), 1995 (мир)", "Продано": "102,49 миллиона", "Носитель": "CD-диски", "Известные игры": "Final Fantasy VII, Metal Gear Solid, Gran Turismo, Crash Bandicoot, Resident Evil, Tekken 3, Silent Hill"}, {"Название": "PlayStation 2 (PS2)", "img": "PS2.png", "Производитель": "Sony", "Год выхода": "2000", "Продано": "155+ миллионов", "Носитель": "DVD-диски", "Известные игры": "GTA: San Andreas, God of War, Shadow of the Colossus, Final Fantasy X, Metal Gear Solid 2, Kingdom Hearts"}, {"Название": "PlayStation Portable (PSP)", "img": "PSP.jpg", "Производитель": "Sony", "Год выхода": "2004 (Япония), 2005 (мир)", "Продано": "80+ миллионов", "Носитель": "UMD (универсальный медиа-диск)", "Известные игры": "God of War: Chains of Olympus, GTA: Liberty City Stories, Monster Hunter Freedom, Persona 3 Portable, Daxter"}, {"Название": "PlayStation 3 (PS3)", "img": "PS3.png", "Производитель": "Sony", "Год выхода": "2006", "Продано": "87,4 миллиона", "Носитель": "Blu-ray диски", "Известные игры": "The Last of Us, Uncharted 2, God of War III, Metal Gear Solid 4, Red Dead Redemption, Journey"}, {"Название": "PlayStation Vita (PS Vita)", "img": "PSP-VITA.jpg", "Производитель": "Sony", "Год выхода": "2011 (Япония), 2012 (мир)", "Продано": "15+ миллионов", "Особенности": "OLED-экран, два аналоговых стика, сенсорный экран и задняя сенсорная панель", "Известные игры": "Persona 4 Golden, Gravity Rush, Uncharted: Golden Abyss, Tearaway, Killzone: Mercenary"}, {"Название": "PlayStation 4 (PS4)", "img": "PS4.jpg", "Производитель": "Sony", "Год выхода": "2013", "Продано": "117+ миллионов", "Особенности": "x86 архитектура, Share Play, Remote Play", "Известные игры": "God of War (2018), Spider-Man, Horizon Zero Dawn, Bloodborne, Uncharted 4, Ghost of Tsushima"}, {"Название": "PlayStation 5 (PS5)", "img": "PS5.jpg", "Производитель": "Sony", "Год выхода": "2020", "Продано": "65+ миллионов (по состоянию на 2024)", "Особенности": "Сверхбыстрый SSD, трассировка лучей, контроллер DualSense, 3D-звук", "Известные игры": "Spider-Man 2, God of War Ragnarök, Final Fantasy XVI, Ratchet & Clank: Rift Apart, Returnal, Astro's Playroom"}, {"Название": "Xbox", "img": "xbox_original.jpg", "Производитель": "Xbox", "Год выхода": "2001 (США), 2002 (Европа/Япония)", "Продано": "24+ миллиона", "Особенности": "Жёсткий диск 8 ГБ, Ethernet-порт, процессор Intel Pentium III", "Известные игры": "Halo: Combat Evolved, Halo 2, Fable, Forza Motorsport, Ninja Gaiden, Star Wars: Knights of the Old Republic, Project Gotham Racing"}, {"Название": "Xbox 360", "img": "xbox_360.jpg", "Производитель": "Xbox", "Год выхода": "2005", "Продано": "84+ миллиона", "Особенности": "Xbox Live, Achievements, Kinect, беспроводной контроллер", "Известные игры": "Halo 3, Gears of War 1-3, Mass Effect, Bioshock, Alan Wake, Forza Horizon, Fable II, Lost Odyssey"}, {"Название": "Xbox One", "img": "xbox_one.png", "Производитель": "Xbox", "Год выхода": "2013", "Продано": "58+ миллионов (оценка)", "Особенности": "HDMI-in для ТВ, Kinect 2.0, обратная совместимость", "Известные игры": "Halo 5, Gears 5, Forza Horizon 3-4, Sea of Thieves, Ori and the Will of the Wisps, Sunset Overdrive, Titanfall"}, {"Название": "Xbox Series X", "img": "xbox_series_x.jpg", "Производитель": "Xbox", "Год выхода": "2020", "Продано": "27+ миллионов (по состоянию на 2024)", "Особенности": "12 терафлопс, SSD на 1 ТБ, Quick Resume, трассировка лучей", "Известные игры": "Halo Infinite, Forza Horizon 5, Starfield, Microsoft Flight Simulator, Senua's Saga: Hellblade II, Psychonauts 2"}, {"Название": "Xbox Series S", "img": "xbox_series_s.jpg", "Производитель": "Xbox", "Год выхода": "2020", "Продано": "в составе серии (оценка — более 15 млн)", "Особенности": "4 терафлопс, SSD 512 ГБ, полностью цифровая, компактный дизайн", "Известные игры": "Все игры Series X работают и здесь, просто в меньшем разрешении. Отлично подходит для Game Pass!"}];
+            const picks = document.getElementById('picks'), table = document.getElementById('table');
+            for (let i = 0; i < 3; i++) {
+                const s = document.createElement('select');
+                s.setAttribute('aria-label', 'Консоль ' + (i + 1));
+                s.add(new Option('Консоль ' + (i + 1), ''));
+                data.forEach((d, n) => s.add(new Option(d['Название'], n)));
+                s.onchange = draw;
+                picks.append(s);
+            }
+            function draw() {
+                const chosen = [...picks.children].filter(s => s.value !== '').map(s => data[s.value]);
+                table.replaceChildren();
+                if (chosen.length < 2) return;
+                ['img', 'Название', 'Производитель', 'Год выхода', 'Продано', 'Разрядность', 'Носитель', 'Особенности', 'Известные игры'].forEach(key => {
+                    const row = table.insertRow();
+                    row.insertCell().textContent = key === 'img' ? '' : key;
+                    chosen.forEach(d => {
+                        const cell = row.insertCell();
+                        if (key === 'img') {
+                            const img = new Image();
+                            img.src = d.img; img.alt = d['Название'];
+                            cell.append(img);
+                        } else cell.textContent = d[key] || 'нет данных';
+                    });
+                });
+            }
+        </script>
+    </main>
+
+    <footer>
+        <p>© 2026 Сайт о консолях | Сделано в Блокноте</p>
+    </footer>
+    <script type="module" src="auth.js"></script>
+</body>
+</html>

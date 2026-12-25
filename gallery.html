@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Галерея — Мир игровых консолей</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🖼️ Галерея</h1>
+        <p>Нажмите на фото, чтобы увеличить</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="sega.html">Sega</a>
+        <a href="nintendo.html">Nintendo</a>
+        <a href="sony.html">Sony PlayStation</a>
+        <a href="xbox.html">Xbox</a>
+        <a href="gallery.html" class="active">Галерея</a>
+        <a href="compare.html">Сравнение</a>
+        <a href="about.html">О нас</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+
+    <main>
+        <!-- HTML-блок: своя галерея со скриптом увеличения -->
+        <div class="grid">
+<figure><img src="Sega_SG-1000.jpg" alt="Sega SG-1000" loading="lazy"><figcaption>Sega SG-1000</figcaption></figure>
+<figure><img src="sega_master_system.jpg" alt="Sega Master System" loading="lazy"><figcaption>Sega Master System</figcaption></figure>
+<figure><img src="sega_mega_drive.jpg" alt="Sega Mega Drive" loading="lazy"><figcaption>Sega Mega Drive</figcaption></figure>
+<figure><img src="sega_game_gear.jpg" alt="Sega Game Gear" loading="lazy"><figcaption>Sega Game Gear</figcaption></figure>
+<figure><img src="sega_CD.jpg" alt="Sega CD" loading="lazy"><figcaption>Sega CD</figcaption></figure>
+<figure><img src="sega_32x.jpg" alt="Sega 32X" loading="lazy"><figcaption>Sega 32X</figcaption></figure>
+<figure><img src="sega_saturn.jpg" alt="Sega Saturn" loading="lazy"><figcaption>Sega Saturn</figcaption></figure>
+<figure><img src="sega_dreamcast.jpg" alt="Sega Dreamcast" loading="lazy"><figcaption>Sega Dreamcast</figcaption></figure>
+<figure><img src="NES.jpg" alt="Nintendo NES" loading="lazy"><figcaption>Nintendo NES</figcaption></figure>
+<figure><img src="game_boy.jpg" alt="Nintendo Game Boy" loading="lazy"><figcaption>Nintendo Game Boy</figcaption></figure>
+<figure><img src="SNES.jpg" alt="Super Nintendo SNES" loading="lazy"><figcaption>Super Nintendo SNES</figcaption></figure>
+<figure><img src="nintendo_64.jpeg" alt="Nintendo 64" loading="lazy"><figcaption>Nintendo 64</figcaption></figure>
+<figure><img src="GBA.jpg" alt="Game Boy Advance" loading="lazy"><figcaption>Game Boy Advance</figcaption></figure>
+<figure><img src="Nintendo_GameCube.jpg" alt="Nintendo GameCube" loading="lazy"><figcaption>Nintendo GameCube</figcaption></figure>
+<figure><img src="nintendi_DS.jpg" alt="Nintendo DS" loading="lazy"><figcaption>Nintendo DS</figcaption></figure>
+<figure><img src="WII.jpg" alt="Nintendo Wii" loading="lazy"><figcaption>Nintendo Wii</figcaption></figure>
+<figure><img src="nintendo_3DS.jpg" alt="Nintendo 3DS" loading="lazy"><figcaption>Nintendo 3DS</figcaption></figure>
+<figure><img src="WII_U.jpg" alt="Nintendo Wii U" loading="lazy"><figcaption>Nintendo Wii U</figcaption></figure>
+<figure><img src="nintrndo_switch.png" alt="Nintendo Switch" loading="lazy"><figcaption>Nintendo Switch</figcaption></figure>
+<figure><img src="PS1.jpg" alt="PlayStation 1" loading="lazy"><figcaption>PlayStation 1</figcaption></figure>
+<figure><img src="PS2.png" alt="PlayStation 2" loading="lazy"><figcaption>PlayStation 2</figcaption></figure>
+<figure><img src="PSP.jpg" alt="PSP" loading="lazy"><figcaption>PSP</figcaption></figure>
+<figure><img src="PS3.png" alt="PlayStation 3" loading="lazy"><figcaption>PlayStation 3</figcaption></figure>
+<figure><img src="PSP-VITA.jpg" alt="PlayStation Vita" loading="lazy"><figcaption>PlayStation Vita</figcaption></figure>
+<figure><img src="PS4.jpg" alt="PlayStation 4 Pro" loading="lazy"><figcaption>PlayStation 4 Pro</figcaption></figure>
+<figure><img src="PS5.jpg" alt="PlayStation 5" loading="lazy"><figcaption>PlayStation 5</figcaption></figure>
+<figure><img src="xbox_original.jpg" alt="Microsoft Xbox" loading="lazy"><figcaption>Microsoft Xbox</figcaption></figure>
+<figure><img src="xbox_360.jpg" alt="Xbox 360" loading="lazy"><figcaption>Xbox 360</figcaption></figure>
+<figure><img src="xbox_one.png" alt="Xbox One" loading="lazy"><figcaption>Xbox One</figcaption></figure>
+<figure><img src="xbox_series_x.jpg" alt="Xbox Series X" loading="lazy"><figcaption>Xbox Series X</figcaption></figure>
+<figure><img src="xbox_series_s.jpg" alt="Xbox Series S" loading="lazy"><figcaption>Xbox Series S</figcaption></figure>
+        </div>
+        <dialog id="zoom"><img src="gamepad.jpg" alt=""></dialog>
+        <script>
+            const zoom = document.getElementById('zoom'), big = zoom.querySelector('img');
+            document.querySelectorAll('figure img').forEach(img => img.onclick = () => {
+                big.src = img.src; big.alt = img.alt; zoom.showModal();
+            });
+            zoom.onclick = () => zoom.close();
+        </script>
+    </main>
+
+    <footer>
+        <p>© 2026 Сайт о консолях | Сделано в Блокноте</p>
+    </footer>
+    <script type="module" src="auth.js"></script>
+</body>
+</html>

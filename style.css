@@ -1,0 +1,313 @@
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    
+    /* Многослойный фон */
+    background-color: #1a1a2e;
+    background-image: 
+        /* Слой 1: полупрозрачный градиент поверх всего */
+        linear-gradient(135deg, 
+            rgba(26, 26, 46, 0.95) 0%, 
+            rgba(22, 33, 62, 0.9) 50%, 
+            rgba(15, 52, 96, 0.85) 100%
+        ),
+        /* Слой 2: повторяющийся паттерн из эмодзи консолей */
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 100px,
+            rgba(233, 69, 96, 0.03) 100px,
+            rgba(233, 69, 96, 0.03) 200px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 150px,
+            rgba(233, 69, 96, 0.02) 150px,
+            rgba(233, 69, 96, 0.02) 300px
+        );
+    
+    /* Фиксируем фон */
+    background-attachment: fixed;
+}
+
+/* Добавляем фоновые иконки консолей с помощью псевдоэлемента */
+body::before {
+    content: "🎮 🕹️ 👾 🎯 🎲 🎮 🕹️ 👾 🎯 🎲 🎮 🕹️ 👾 🎯 🎲 🎮 🕹️ 👾 🎯 🎲 🎮 🕹️ 👾 🎯 🎲 🎮 🕹️ 👾 🎯 🎲 🎮 🕹️ 👾 🎯 🎲 🎮 🕹️ 👾 🎯 🎲";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    font-size: 80px;
+    letter-spacing: 80px;
+    line-height: 150px;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    border-bottom: 3px solid #e94560;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+header::before {
+    content: "🎮";
+    position: absolute;
+    left: 30px;
+    top: 20px;
+    font-size: 50px;
+    opacity: 0.3;
+    animation: float 3s ease-in-out infinite;
+}
+
+header::after {
+    content: "🕹️";
+    position: absolute;
+    right: 30px;
+    top: 20px;
+    font-size: 50px;
+    opacity: 0.3;
+    animation: float 3s ease-in-out infinite 1.5s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+header h1 {
+    color: #e94560;
+    margin: 0;
+    font-size: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #ccc;
+    margin: 8px 0 0 0;
+    font-size: 16px;
+}
+
+nav {
+    background: linear-gradient(180deg, #16213e 0%, #0f3460 100%);
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 17px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+nav a:hover {
+    background: #e94560;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+}
+
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+main h2 {
+    color: #e94560;
+    text-align: center;
+    font-size: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 25px;
+}
+
+main > p {
+    text-align: center;
+    color: #ccc;
+    font-size: 17px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.console {
+    background: linear-gradient(135deg, 
+        rgba(22, 33, 62, 0.95) 0%, 
+        rgba(15, 52, 96, 0.9) 100%
+    );
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 15px;
+    border-left: 5px solid #e94560;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.console:hover {
+    transform: translateX(5px);
+    box-shadow: 0 12px 35px rgba(233, 69, 96, 0.2);
+}
+
+.console h2 {
+    color: #e94560;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 26px;
+    text-align: left;
+    text-shadow: none;
+}
+
+.console img {
+    max-width: 100%;
+    width: 320px;
+    display: block;
+    margin: 15px auto;
+    border-radius: 12px;
+    background: rgba(15, 52, 96, 0.6);
+    padding: 10px;
+    border: 2px solid rgba(233, 69, 96, 0.2);
+}
+
+.console p {
+    line-height: 1.7;
+    font-size: 16px;
+    color: #ddd;
+}
+
+.console p strong {
+    color: #e94560;
+}
+
+.info-box {
+    background: linear-gradient(135deg, 
+        rgba(15, 52, 96, 0.8) 0%, 
+        rgba(22, 33, 62, 0.6) 100%
+    );
+    padding: 18px;
+    border-radius: 10px;
+    margin: 18px 0;
+    border: 1px solid rgba(233, 69, 96, 0.3);
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.info-box strong {
+    color: #e94560;
+}
+
+.info-box p {
+    margin: 8px 0;
+}
+
+footer {
+    background: linear-gradient(0deg, #0f3460 0%, #16213e 100%);
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    color: #aaa;
+    position: relative;
+    z-index: 1;
+    border-top: 3px solid #e94560;
+    font-size: 15px;
+}
+
+.back-link {
+    display: inline-block;
+    background: linear-gradient(135deg, #e94560 0%, #c73e54 100%);
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(233, 69, 96, 0.3);
+}
+
+.back-link:hover {
+    background: linear-gradient(135deg, #c73e54 0%, #e94560 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(233, 69, 96, 0.5);
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 600px) {
+    nav a {
+        display: block;
+        margin: 5px 0;
+    }
+    
+    .console {
+        padding: 15px;
+    }
+    
+    .console img {
+        width: 100%;
+    }
+    
+    header h1 {
+        font-size: 28px;
+    }
+}
+/* ===== ПОДСВЕТКА АКТИВНОЙ СТРАНИЦЫ ===== */
+
+nav a.active {
+    background: #e94560;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.5);
+    pointer-events: none; /* Нельзя кликнуть на текущую страницу */
+}
+
+nav a.active:hover {
+    background: #e94560;
+    transform: none;
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.5);
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.divider { text-align: center; margin: 40px 0; padding: 12px; border-block: 2px solid #e94560; letter-spacing: 12px; }
+.center { text-align: center; } .center h2 { text-align: center; }
+ol.info-box { padding-left: 40px; line-height: 2; }
+.info-box a { color: #7fc4ff; }
+figure { margin: 0; text-align: center; background: #16213e; border-radius: 12px; padding: 10px; }
+figure img { width: 100%; height: 170px; object-fit: contain; cursor: zoom-in; }
+dialog { border: 2px solid #e94560; border-radius: 12px; background: #16213e; padding: 10px; }
+dialog img { max-width: 85vw; max-height: 80vh; }
+.map { width: 100%; height: 360px; border: 0; border-radius: 12px; }
+label { display: block; margin: 12px 0; }
+input, select { display: block; box-sizing: border-box; width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #e94560; font-size: 16px; }
+button.back-link { border: 0; cursor: pointer; font-size: 16px; }
+
+[hidden] { display: none !important; }
+.auth { margin: 0 15px; padding: 10px 15px; border: 1px solid #e94560; border-radius: 8px; background: none; color: white; font-size: 16px; cursor: pointer; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+td { border: 1px solid rgba(233,69,96,0.3); padding: 10px; vertical-align: top; min-width: 130px; }
+td:first-child { color: #e94560; font-weight: bold; min-width: 0; }
+td img { max-width: 100%; height: 110px; object-fit: contain; }
+.console a { color: #7fc4ff; } .console a.back-link { color: white; }
+#auth-box { color: white; width: min(360px, 85vw); }
+#auth-box .back-link { border: 0; cursor: pointer; margin: 6px 0; width: 100%; }
+#auth-box .auth { margin: 0 6px 0 0; font-size: 14px; }
