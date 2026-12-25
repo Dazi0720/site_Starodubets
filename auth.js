@@ -6,6 +6,20 @@ const btn = document.createElement('button');
 btn.type = 'button'; btn.className = 'auth'; btn.textContent = 'Войти / Регистрация';
 document.querySelector('nav').append(btn);
 
+// Телефон: шапка скрыта при открытии и появляется при прокрутке вверх
+const nav = document.querySelector('nav'), phone = matchMedia('(max-width: 600px)');
+let lastY = scrollY;
+addEventListener('scroll', () => {
+    if (Math.abs(scrollY - lastY) < 8) return;
+    nav.classList.toggle('nav-hidden', phone.matches && scrollY > lastY);
+    lastY = scrollY;
+}, { passive: true });
+const hideHeader = () => {
+    if (phone.matches && scrollY === 0) scrollTo({ top: document.querySelector('main').offsetTop, behavior: 'instant' });
+    if (phone.matches) nav.classList.add('nav-hidden');
+};
+document.readyState === 'complete' ? hideHeader() : addEventListener('load', hideHeader);
+
 document.body.insertAdjacentHTML('beforeend', `
 <dialog id="auth-box">
   <form>
