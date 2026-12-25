@@ -13,7 +13,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <label>Пароль <input type="password" name="password" minlength="6" autocomplete="current-password" required></label>
     <button class="back-link" value="login">Войти</button>
     <button class="back-link" value="signup">Зарегистрироваться</button>
-    <p><button type="button" class="auth" id="reset">Забыли пароль?</button>
+    <p><button type="button" class="auth" id="forgot">Забыли пароль?</button>
        <button type="button" class="auth" id="close">Закрыть</button></p>
     <p id="auth-msg" role="status"></p>
   </form>
@@ -51,7 +51,7 @@ if (firebaseConfig.apiKey !== 'ВСТАВЬТЕ') {
                 form.reset(); say(''); box.close();
             } catch (err) { fail(err); }
         };
-        document.getElementById('reset').onclick = async () => {
+        document.getElementById('forgot').onclick = async () => {
             if (!form.email.reportValidity() || !form.email.value) return say('Сначала введите email.');
             try {
                 await fb.sendPasswordResetEmail(auth, form.email.value);
