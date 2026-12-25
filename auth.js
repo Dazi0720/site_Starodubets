@@ -1,5 +1,6 @@
 // Регистрация и вход через Firebase Authentication
 import { firebaseConfig } from './firebase-config.js';
+import './cards.js';
 const sdk = 'https://www.gstatic.com/firebasejs/13.2.0/';
 
 const btn = document.createElement('button');
