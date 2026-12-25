@@ -333,3 +333,8 @@ td img { max-width: 100%; height: 110px; object-fit: contain; }
     #table td:first-child:empty { display: none; }
     #table td img { height: 80px; }
 }
+
+/* Рамка и отступы входят в ширину картинки, чтобы она не выходила за карточку */
+.console img { box-sizing: border-box; max-width: 100%; height: auto; margin-left: auto; margin-right: auto; }
+.console td img { height: 110px; }
+@media (max-width: 600px) { #table td img { height: 80px; } }
