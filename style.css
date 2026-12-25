@@ -319,3 +319,17 @@ td img { max-width: 100%; height: 110px; object-fit: contain; }
     nav.nav-hidden { transform: translateY(-100%); }
     main { min-height: 100vh; }
 }
+
+/* Фото в таблице сравнения не должны выходить за ячейку */
+.console td img { display: block; box-sizing: border-box; width: 100%; max-width: 100%; height: 110px; margin: 0 auto; padding: 0; border: 0; object-fit: contain; }
+.console td img:hover { transform: none; box-shadow: none; }
+
+/* Телефон: название характеристики над значениями, таблица помещается в экран */
+@media (max-width: 600px) {
+    #table, #table tbody { display: block; }
+    #table tr { display: flex; flex-wrap: wrap; }
+    #table td { flex: 1 1 0; min-width: 0; padding: 6px; font-size: 13px; overflow-wrap: anywhere; }
+    #table td:first-child { flex-basis: 100%; text-align: center; }
+    #table td:first-child:empty { display: none; }
+    #table td img { height: 80px; }
+}
