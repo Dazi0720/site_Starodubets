@@ -311,3 +311,8 @@ td img { max-width: 100%; height: 110px; object-fit: contain; }
 #auth-box { color: white; width: min(360px, 85vw); }
 #auth-box .back-link { border: 0; cursor: pointer; margin: 6px 0; width: 100%; }
 #auth-box .auth { margin: 0 6px 0 0; font-size: 14px; }
+
+/* На телефоне меню прокручивается вместе со страницей */
+@media (max-width: 600px) {
+    nav { position: static; }
+}
